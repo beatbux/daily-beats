@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily beats</title>
+<meta name="description" content="Melodic Rod Wave and YoungBoy type beats, updated daily.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Daily beats">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd02e,#3a0d12);--ink:light-dark(#1d1006,#ffe9c9);--red:#c9240f;--line:light-dark(#1d100640,#ffe9c940)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.1;margin:0}
+.w{max-width:900px;margin:auto;padding-inline:18px}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>header{background:var(--red);color:#fff;overflow:hidden}header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:22px}h1{font-size:clamp(40px,11vw,52px)}header p{margin:8px 0 0}header svg{flex:none;width:clamp(120px,34vw,210px);margin-block:-10px}</style>
+<header><div class="w"><div><h1>Daily beats</h1><p id="count">Melodic Rod Wave and YoungBoy type beats</p></div>
+<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="22" y="4" width="156" height="192" rx="12" fill="#1d1006"/><circle cx="100" cy="46" r="27" fill="#ffd02e"/><circle cx="100" cy="46" r="12" fill="#1d1006"/><circle cx="100" cy="130" r="56" fill="#ffd02e"/><circle cx="100" cy="130" r="46" fill="#1d1006"/><circle cx="100" cy="130" r="37" fill="#c9240f"/><circle cx="100" cy="130" r="17" fill="#ffd02e"/><g fill="#ffe9c9"><circle cx="36" cy="18" r="4"/><circle cx="164" cy="18" r="4"/><circle cx="36" cy="182" r="4"/><circle cx="164" cy="182" r="4"/></g></svg></div></header>
+<style>nav{display:flex;flex-wrap:wrap;gap:8px;padding-block:18px 4px}button{font:600 16px Archivo,system-ui,sans-serif;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:6px;background:none;color:var(--ink);cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+h2{font-size:27px;margin-top:26px}ul{list-style:none;margin:8px 0 0;padding:0}li{border-top:2px solid var(--line);padding-block:12px}.r{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.r .p{background:var(--red);border-color:var(--red);color:#fff}li .go{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--red);border-radius:6px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}li a:not(.go){display:block;color:inherit;text-decoration:none;overflow-wrap:anywhere}li b{display:block;font-size:19px;line-height:1.25;text-decoration:underline;text-underline-offset:3px}li span{display:block;font-size:14px;margin-top:3px}
+aside{margin-top:36px;background:var(--red);color:#fff;padding-block:22px}aside p{margin:8px 0 0;max-width:65ch}aside h2{margin:0}#msg{margin:24px 0}</style>
+<main class="w"><nav aria-label="Filter beats"><button data-f="all" aria-pressed="true">All</button><button data-f="rod" aria-pressed="false">Rod Wave</button><button data-f="yb" aria-pressed="false">YoungBoy</button><button data-f="saved" aria-pressed="false">Saved</button></nav><p id="msg" role="status">Loading beats…</p><div id="list"></div></main>
+<style>#bar{position:sticky;bottom:0;background:#1d1006;color:#fff;padding-block:12px;z-index:2}#bar[hidden]{display:none}#bar b{display:block;overflow-wrap:anywhere}#bar .c{display:flex;align-items:center;gap:10px;margin-top:8px}#yt{flex:1;height:200px;max-width:420px}#yt iframe{width:100%;height:100%;border:0;display:block}#bar .k{display:grid;gap:8px}#bar button{border-color:#fff;color:#fff}#bar button[aria-pressed=true]{background:#ffd02e;border-color:#ffd02e;color:#1d1006}#bar a{color:#fff}</style>
+<aside><div class="w"><h2>Before you drop a song</h2><p>“Free” usually means free to practise with or post without making money. Buy a lease from the producer before putting a song on Spotify or Apple Music, and keep the receipt. Check the terms on each beat’s page.</p><p>Type beats are made by independent producers, not by the artists named.</p></div></aside>
+<div id="bar" hidden><div class="w"><b id="now" role="status"></b><div class="c"><div id="yt"></div><div class="k"><button id="loop" aria-pressed="false">Loop</button><button id="next">Next</button><button id="shut">Close</button></div></div></div></div>
+<script>{
+const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
+const names={rod:'Rod Wave type',yb:'YoungBoy type'};const vid=b=>(/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/.exec(b.url)||[])[1];
+let pl,ready,cur,loop=false,shown=[];
+const api=()=>ready||=new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;const x=el('script');x.src='https://www.youtube.com/iframe_api';x.onerror=()=>{ready=null;no()};document.head.append(x)});
+const note=(t,b)=>{$('now').replaceChildren(t+' ');if(b){const l=el('a','Open '+b.title+' on '+b.source);l.href=b.url;l.target='_blank';$('now').append(l)}};
+const next=()=>{const q=shown.filter(vid);if(q.length)play(q[(q.findIndex(x=>x.id===cur?.id)+1)%q.length])};
+const play=async b=>{cur=b;$('bar').hidden=false;note(b.title);draw();try{await api()}catch{return note('YouTube did not load.',b)}if(cur!==b)return;
+ if(pl?.loadVideoById)return pl.loadVideoById(vid(b));if(pl)return;
+ $('yt').replaceChildren(el('div'));pl=new YT.Player($('yt').firstChild,{videoId:vid(b),playerVars:{autoplay:1,playsinline:1,rel:0},events:{onReady:e=>{if(cur&&cur!==b)e.target.loadVideoById(vid(cur));else e.target.playVideo()},onStateChange:e=>{if(e.data===0)loop?pl.playVideo():next()},onError:()=>note('This producer does not allow playing here.',cur)}})};
+$('loop').onclick=()=>{loop=!loop;$('loop').setAttribute('aria-pressed',loop)};$('next').onclick=next;
+$('shut').onclick=()=>{pl?.destroy?.();pl=null;cur=null;$('yt').replaceChildren();$('bar').hidden=true;draw()};
+let beats=[],saved=new Set(),f='all',got=false;
+const day=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})};
+const draw=()=>{if(!got)return;const L=$('list');L.replaceChildren();
+ const show=shown=beats.filter(b=>f==='all'||(f==='saved'?saved.has(b.id):b.artist===f));
+ $('msg').hidden=show.length>0;$('msg').textContent=f==='saved'?'Nothing saved yet. Tap Save on a beat you like.':'No beats here yet. The next batch lands this afternoon.';
+ $('count').textContent=beats.length+' melodic beats, new ones every afternoon';
+ let last,ul;for(const b of show){if(b.batch!==last){last=b.batch;L.append(el('h2',day(last)));ul=el('ul');L.append(ul)}
+  const li=el('li'),a=el('a');if(/^https:\/\//.test(b.url))a.href=b.url;a.target='_blank';a.rel='noopener';
+  a.append(el('b',b.title),el('span',[names[b.artist],b.producer,b.bpm&&b.bpm+' BPM',b.key].filter(Boolean).join(', ')),el('span',[b.source,b.posted&&'posted '+b.posted,b.terms].filter(Boolean).join('. ')));
+  const on=saved.has(b.id),s=el('button',on?'Saved':'Save');s.setAttribute('aria-pressed',on);s.setAttribute('aria-label',(on?'Unsave ':'Save ')+b.title);
+  s.onclick=()=>{on?saved.delete(b.id):saved.add(b.id);try{localStorage.setItem('saved',JSON.stringify([...saved]))}catch{}draw()};
+  const row=el('div');row.className='r';let go;if(vid(b)){go=el('button',cur?.id===b.id?'Playing':'Play');go.className='p';go.onclick=()=>play(b)}else{go=el('a','Play on '+b.source);go.className='go';if(a.href)go.href=a.href;go.target='_blank';go.rel='noopener'}go.setAttribute('aria-label',go.textContent+' '+b.title);row.append(go,s);li.append(a,row);ul.append(li)}};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;for(const x of document.querySelectorAll('nav button'))x.setAttribute('aria-pressed',x===b);draw()};
+try{saved=new Set(JSON.parse(localStorage.getItem('saved')||'[]'))}catch{}
+fetch('beats.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{got=true;beats=d.sort((x,y)=>y.batch.localeCompare(x.batch));draw()}).catch(()=>{$('msg').textContent='Beats could not load. Check your connection and refresh.'});
+}</script></body></html>
