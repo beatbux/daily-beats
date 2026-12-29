@@ -13,7 +13,7 @@
 <title>Vanta Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: energetic and friendly, like a coach who is also fun; colour blocks do the cheering.
    IDEA: a stack of chunky training cards in lime, lavender and pink, laid on a dark gym floor.
@@ -569,40 +569,69 @@ button:not(.pri):not(.go):not(.ck):not(.q):not(.st):not(.ghost):not(.lnk){backgr
 @keyframes hdraw{from{stroke-dashoffset:var(--f)}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.enter .hfill{animation:none}}
 
-/* ===== Aurora look (2026-12-28) ===== */
-:root{--mut:#a6959c;--dim:#6f5f66}
-html{background:#060305}
+/* ===== Vanta Aurora design v2 ===== */
+:root{--mut:#b5a1aa;--dim:#7a666e;--gl:239,53,106;--rim:rgba(255,190,212,.14)}
+html{background:#050204}
 body{background:transparent!important}
-.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#1a0810 0%,#060305 70%)}
-.sky i{position:absolute;border-radius:50%;will-change:transform}
-.sky .a1{width:170vw;height:44vh;left:-46vw;top:-12vh;background:radial-gradient(closest-side,rgba(239,53,106,.85),rgba(214,38,92,.30) 48%,transparent 74%);transform:rotate(-16deg);animation:aur1 24s ease-in-out infinite alternate}
-.sky .a2{width:130vw;height:40vh;right:-56vw;top:-4vh;background:radial-gradient(closest-side,rgba(255,86,156,.62),rgba(176,24,104,.2) 52%,transparent 76%);transform:rotate(22deg);animation:aur2 30s ease-in-out infinite alternate}
-.sky .a3{width:90vw;height:18vh;left:0;top:4vh;background:radial-gradient(closest-side,rgba(255,170,205,.30),transparent 72%);transform:rotate(-8deg);animation:aur3 19s ease-in-out infinite alternate}
-.sky .a4{width:60vw;height:60vw;left:-20vw;top:52vh;background:radial-gradient(closest-side,rgba(150,20,70,.22),transparent 70%);animation:aur3 28s ease-in-out infinite alternate-reverse}
-.sky .stars{position:absolute;inset:0 0 50% 0;opacity:.55;background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 34% 8%,#ffd9e6 50%,transparent 51%),radial-gradient(1.4px 1.4px at 58% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 76% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 88% 30%,#ffd9e6 50%,transparent 51%),radial-gradient(1px 1px at 22% 34%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 46% 40%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 66% 36%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 44%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 94% 6%,#fff 50%,transparent 51%)}
-.sky .mtn{position:absolute;left:0;width:100%;top:15vh;height:22vh;min-height:140px}
-.sky::after{content:'';position:absolute;left:0;right:0;top:calc(15vh + 21vh);bottom:0;background:linear-gradient(#060305,#060305)}
-@keyframes aur1{to{transform:rotate(-7deg) translate(10vw,4vh) scale(1.1)}}
-@keyframes aur2{to{transform:rotate(12deg) translate(-12vw,5vh) scale(1.06)}}
-@keyframes aur3{to{transform:rotate(4deg) translate(6vw,-3vh) scale(1.15)}}
-@media (prefers-reduced-motion:reduce){.sky i{animation:none}}
-/* glass everywhere, a touch clearer so the sky shows through */
-.card,.panel,.ex,.rankhero{background:linear-gradient(180deg,rgba(44,24,32,.52),rgba(16,9,12,.62))!important;-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);border:1px solid rgba(255,170,200,.09)!important;box-shadow:inset 0 1px 0 rgba(255,220,232,.07),0 18px 40px -22px rgba(0,0,0,.9)}
-/* big, light greeting */
-.greet{margin:4vh 2px 7vh;position:relative}
-.greet .chip.fl{background:rgba(20,6,12,.45);border:1px solid rgba(255,150,185,.28);color:#ffe3ec!important}.greet .chip.fl svg{color:#ff8fb3}
-.greet h1{font-size:clamp(32px,9.4vw,40px);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin-top:4px;background:linear-gradient(180deg,#fff 30%,#f6c3d3);-webkit-background-clip:text;background-clip:text;color:transparent}
-.greet .mut{color:#d9b9c4!important;font-weight:600}
-/* hero glow */
-.hero{box-shadow:0 0 0 1px rgba(255,150,185,.14) inset,0 24px 60px -28px rgba(239,53,106,.55)!important}
-/* done sets light up like the reference */
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#050204 url(sky.jpg) top center/100% auto no-repeat}
+@media (min-width:700px){.sky{background-size:700px auto}}
+.sky::before{content:'';position:absolute;left:-10%;right:-10%;top:0;height:60vw;max-height:520px;background:radial-gradient(50% 55% at 50% 60%,rgba(255,80,140,.22),transparent 70%);animation:breathe 7s ease-in-out infinite alternate}
+.sky::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,2,4,.0) 0,rgba(5,2,4,.15) 40vw,rgba(5,2,4,0) 70vw)}
+.sky i,.sky b,.sky svg{display:none}
+@keyframes breathe{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sky::before{animation:none}}
+/* ---- glass ---- */
+.card,.panel,.ex,.rankhero,.tool,.quest{background:linear-gradient(180deg,rgba(46,18,30,.40),rgba(12,5,9,.58))!important;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid var(--rim)!important;box-shadow:inset 0 1px 0 rgba(255,228,238,.10),0 26px 50px -32px #000!important}
+.card,.panel,.ex,.tool{border-radius:28px!important}
+/* ---- type ---- */
+.greet{margin:2vh 4px 30vw;position:relative}
+@media (min-width:700px){.greet{margin-bottom:200px}}
+.greet .mut{text-transform:uppercase;letter-spacing:.16em;font-size:11.5px!important;font-weight:800!important;color:#ffd0de!important}
+.greet h1{font:300 clamp(40px,11.6vw,52px)/1.02 Manrope,system-ui,sans-serif!important;letter-spacing:-.045em!important;color:#fff!important;background:none!important;-webkit-text-fill-color:#fff;text-shadow:0 0 30px rgba(255,80,140,.5),0 2px 18px rgba(0,0,0,.5);margin-top:8px!important}
+.greet .chip.fl{background:rgba(10,3,7,.45)!important;border:1px solid rgba(255,160,190,.3);color:#ffe3ec!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+h1,h2{letter-spacing:-.02em}
+.mut,.small.mut{color:var(--mut)}
+/* ---- hero ---- */
+.hero{background:radial-gradient(130% 90% at 0% 0%,rgba(var(--gl),.30),transparent 55%),radial-gradient(90% 70% at 100% 100%,rgba(140,20,70,.28),transparent 60%),linear-gradient(180deg,rgba(40,12,24,.55),rgba(14,4,9,.72))!important;-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);border:1px solid rgba(255,170,200,.20)!important;box-shadow:inset 0 1px 0 rgba(255,230,240,.18),0 0 0 1px rgba(0,0,0,.2),0 30px 70px -30px rgba(var(--gl),.55)!important}
+.hero h1{font:400 clamp(30px,8.6vw,38px)/1.05 Manrope,system-ui,sans-serif!important;letter-spacing:-.035em!important;color:#fff!important}
+.hero .mut{color:#f3c2d2!important}
+.hero .chip{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,200,220,.14);color:#fbe7ee!important}
+.week>div b,.week>div>b{transition:all .3s}
+.week .dn b{background:radial-gradient(circle at 50% 35%,#ff7aa4,#d8235a)!important;color:#fff!important;box-shadow:0 0 14px rgba(var(--gl),.8),inset 0 1px 0 rgba(255,255,255,.35)!important;border-color:transparent!important}
+.week .on b{box-shadow:0 0 0 2px #ff6b98,0 0 18px rgba(var(--gl),.6)!important}
+/* ---- buttons ---- */
+.pri{background:linear-gradient(180deg,#ff6292 0%,#e1265f 100%)!important;color:#fff!important;border:0!important;box-shadow:inset 0 1px 0 rgba(255,220,232,.55),0 12px 30px -8px rgba(var(--gl),.8),0 0 46px -12px rgba(var(--gl),.95)!important;text-shadow:0 1px 1px rgba(80,0,20,.35)}
+.pri:active{transform:scale(.98)}
+.ghost,.btn{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,190,212,.14)!important;color:#fbe9ef!important}
+.chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,190,212,.10)}
+/* ---- bars & rings glow ---- */
+.bar{background:rgba(255,255,255,.07)!important}
+.bar i{background:linear-gradient(90deg,#b81a4b,#ff5f91)!important;box-shadow:0 0 14px rgba(var(--gl),.85),inset 0 1px 0 rgba(255,255,255,.3)}
+.ring svg,.hring svg,svg.rings{filter:drop-shadow(0 0 10px rgba(var(--gl),.45))}
+/* ---- top + tabs ---- */
+.top{background:linear-gradient(180deg,rgba(5,2,4,.62),rgba(5,2,4,.38))!important;-webkit-backdrop-filter:blur(20px) saturate(1.6)!important;backdrop-filter:blur(20px) saturate(1.6)!important;border:0!important;border-bottom:1px solid rgba(255,175,200,.06)!important}
+.tabs{background:rgba(16,6,11,.55)!important;-webkit-backdrop-filter:blur(26px) saturate(1.7)!important;backdrop-filter:blur(26px) saturate(1.7)!important;border:1px solid rgba(255,175,200,.14)!important;box-shadow:0 24px 44px -14px #000,inset 0 1px 0 rgba(255,228,238,.10)!important}
+.tabs a[aria-current=page],.tabs a.on{color:#fff!important}
+.tabs a[aria-current=page] svg,.tabs a.on svg{color:#ff6d9a;filter:drop-shadow(0 0 8px rgba(var(--gl),.95))}
+.go{background:radial-gradient(circle at 50% 28%,#ff7ba3,#d81f57 70%)!important;color:#fff!important;box-shadow:0 0 0 5px rgba(5,2,4,.92),0 0 0 6px rgba(255,140,180,.35),0 0 36px rgba(var(--gl),.9)!important}
+/* ---- workout ---- */
+.ex h3{font-weight:700;letter-spacing:-.01em}
 .set{border-radius:18px;transition:background .25s,box-shadow .25s}
-.set.done{background:linear-gradient(90deg,rgba(239,53,106,.34),rgba(239,53,106,.10));box-shadow:inset 0 0 0 1px rgba(255,140,180,.22)}
+.set.done{background:linear-gradient(90deg,rgba(var(--gl),.40),rgba(var(--gl),.10))!important;box-shadow:inset 0 0 0 1px rgba(255,150,185,.25),0 0 22px -6px rgba(var(--gl),.6)}
 .set.done input{color:#fff!important;background:transparent!important}
-.set.done [data-ck]{background:var(--lime)!important;color:#fff!important;border-radius:50%!important;box-shadow:0 0 16px rgba(239,53,106,.6)}
+.set.done>span:first-child,.set.done>b:first-child,.set.done>*:first-child{color:#ffe1ea!important}
 .set [data-ck]{border-radius:50%!important}
-/* tab bar & top bar a little glassier */
-.top{background:linear-gradient(180deg,rgba(6,3,5,.72),rgba(6,3,5,.0))!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.set.done [data-ck]{background:radial-gradient(circle at 50% 30%,#ff7ba3,#e1265f)!important;color:#fff!important;box-shadow:0 0 18px rgba(var(--gl),.85)!important;border:0!important}
+.rest{box-shadow:0 0 0 1px rgba(255,170,200,.2),0 0 40px -6px rgba(var(--gl),.55),0 20px 40px -10px #000!important}
+#restT{text-shadow:0 0 16px rgba(var(--gl),.8)}
+/* ---- rank ---- */
+.rankhero{overflow:hidden}
+.rankhero::before{content:'';position:absolute;left:50%;top:-20px;width:520px;height:420px;transform:translateX(-50%);pointer-events:none;background:conic-gradient(from 180deg at 50% 0%,transparent 0 38%,rgba(255,110,160,.16) 42%,transparent 45%,rgba(255,110,160,.12) 49%,transparent 52%,rgba(255,110,160,.16) 56%,transparent 60% 100%),radial-gradient(40% 40% at 50% 38%,rgba(var(--gl),.35),transparent 70%);-webkit-mask:linear-gradient(#000 50%,transparent);mask:linear-gradient(#000 50%,transparent)}
+.rankhero>*{position:relative}
+.tname{font:300 clamp(40px,11vw,50px)/1 Manrope,system-ui,sans-serif!important;letter-spacing:-.04em!important;text-shadow:0 0 30px rgba(255,255,255,.18)}
+.sgrid b,.stat b{text-shadow:0 0 18px rgba(var(--gl),.45)}
+/* ---- modal ---- */
+.modal .panel,#modal .panel{background:linear-gradient(180deg,rgba(40,14,25,.88),rgba(12,4,8,.94))!important}
 @media (display-mode:standalone){.top{padding-top:env(safe-area-inset-top)}}
 </style>
 </head>
@@ -1479,7 +1508,7 @@ if(snap.exists){const d=snap.data();if(d&&((d.t||0)>(S.t||0)||(+d.xp||0)>(+S.xp|
 ready=true;if(applyDecay())save();if(S.t)flush();else{sync='Synced to your account';setSv('Saved')}render()}catch(e){ready=true;render()}})();
 }
 </script>
-<script>/* app build 20261228230125: offline support and automatic updates */
+<script>/* app build 20261228230854: offline support and automatic updates */
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{});
  let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;if(!(window.S&&S.active))location.reload()})}
 </script>
