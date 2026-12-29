@@ -666,6 +666,29 @@ h1,h2{letter-spacing:-.02em}
 .pill i{width:16px;height:16px;border-radius:50%;border:1.6px solid rgba(255,200,220,.6)}.pill.on{background:rgba(239,53,106,.22);border-color:rgba(255,140,180,.55)}.pill.on i{background:#ff6d9a;border-color:#ff6d9a;box-shadow:0 0 10px #ff4f86}
 .pill .x{margin-left:2px;color:var(--mut);font-size:12px;padding:4px}
 @media (prefers-reduced-motion:reduce){.orb i,.glass .wave,.shaker .wave,.bub{animation:none}}
+/* ===== Muscle map ===== */
+.mcred{font-size:10px;color:var(--dim);margin:8px 0 0;text-align:right}
+.mcred{font-size:10px;color:var(--dim);margin:8px 0 0;text-align:right}
+.mh{font:400 clamp(26px,7.4vw,32px)/1.1 Manrope,system-ui,sans-serif;letter-spacing:-.035em;color:#fff;margin:6px 0 6px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 -8px}
+.fw{position:relative}
+.fig{position:relative;width:100%;aspect-ratio:1/2}
+.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.fig img.lit{mix-blend-mode:normal;transition:opacity .6s}
+.fig img.flash{animation:mflash 1.5s ease-out}
+@keyframes mflash{0%{opacity:.2;filter:brightness(2.2) drop-shadow(0 0 18px #ff4f86)}35%{opacity:1;filter:brightness(1.6) drop-shadow(0 0 22px #ff4f86)}100%{opacity:1;filter:none}}
+.mcall{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.mcall i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,109,154,.45),0 0 14px #ff6d9a;animation:mping 2s ease-out infinite}
+.mcall span{position:absolute;left:14px;top:-20px;white-space:nowrap;background:rgba(12,4,8,.72);border:1px solid rgba(255,160,190,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:14px;padding:6px 10px;font-size:12px;font-weight:700;color:#ffc4d6;display:flex;flex-direction:column;line-height:1.25}
+.mcall span b{color:#fff;font-size:13.5px}
+@keyframes mping{0%{box-shadow:0 0 0 0 rgba(255,109,154,.7),0 0 14px #ff6d9a}100%{box-shadow:0 0 0 14px rgba(255,109,154,0),0 0 14px #ff6d9a}}
+.mleg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.mleg span{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mut);font-weight:700;background:rgba(255,255,255,.04);border-radius:12px;padding:7px 9px}
+.mleg span b{margin-left:auto;color:#fff}.mleg i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.14);flex:none}
+.mleg .part i{background:rgba(255,109,154,calc(.35 + var(--p)*.65));box-shadow:0 0 8px rgba(255,79,134,calc(var(--p)))}.mleg .full i{background:#ff6d9a;box-shadow:0 0 10px #ff4f86}
+.livefig{display:flex;gap:12px;align-items:center}.livefig .fw{width:140px;flex:none;margin:-6px 0}
+.lrow{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;border-bottom:1px solid rgba(255,190,212,.08)}.lrow span{color:var(--mut)}.lrow b{color:#fff}
+@media (prefers-reduced-motion:reduce){.mcall i,.fig img.flash{animation:none}}
 @media (display-mode:standalone){.top{padding-top:env(safe-area-inset-top)}}
 </style>
 </head>
@@ -1033,6 +1056,7 @@ ${todayHero()}
 ${readyCard()}
 ${sleepCard()}
 ${energyCard()}
+${mapCard()}
 ${decayCard()}
 ${extraCards()}
 ${recovCard()}
@@ -1069,7 +1093,7 @@ ${sets?sets.map((s,i)=>`<div class="set ${s.d?'done':''}"><span>Set ${i+1}</span
 
 function activeView(){const A=S.active,W=WO[A.w],XL=Object.keys(A.sets);
 const all=XL.reduce((a,k)=>a+A.sets[k].length,0),dn=XL.reduce((a,k)=>a+A.sets[k].filter(s=>s.d).length,0);
-return`${staleCard(1)}<section class="hero${W.gym?' gym':''}"><div class="row"><span class="mut small sp">In progress · <span id="stime" class="tnum">${clock(A.start)}</span></span><span class="chip g">${dn} of ${all} sets</span></div><h1 style="margin-top:6px">${W.n}</h1><div class="bar" style="margin-top:16px"><i style="width:${Math.round(dn/all*100)}%"></i></div>${W.gym?'<p class="small mut" style="margin:12px 0 0">Tap the weight on a card to change it. Hit the top of the rep range on every set and it goes up 5 lb next time.</p>':''}</section>
+return`${staleCard(1)}<section class="hero${W.gym?' gym':''}"><div class="row"><span class="mut small sp">In progress · <span id="stime" class="tnum">${clock(A.start)}</span></span><span class="chip g">${dn} of ${all} sets</span></div><h1 style="margin-top:6px">${W.n}</h1><div class="bar" style="margin-top:16px"><i style="width:${Math.round(dn/all*100)}%"></i></div>${W.gym?'<p class="small mut" style="margin:12px 0 0">Tap the weight on a card to change it. Hit the top of the rep range on every set and it goes up 5 lb next time.</p>':''}</section>${liveFig()}
 ${(()=>{const cur=XL.find(k=>A.sets[k].some(s=>!s.d));return`<nav class="stepper" aria-label="Exercises">${XL.map((k,i)=>`<button class="st ${k===cur?'cur':A.sets[k].every(s=>s.d)?'ok':''}" data-jump="ex-${k}">${A.sets[k].every(s=>s.d)?'✓ ':(i+1)+'. '}${nm(k)}</button>`).join('')}</nav>`+XL.map(k=>exCard(k,A.sets[k],k===cur?'cur':A.sets[k].every(s=>s.d)?'fin':'')).join('')})()}
 <button class="pri big${W.gym?' cy':''}" id="finish">Finish & claim XP</button><p class="small mut" id="fmsg" style="text-align:center"></p>
 <button class="ghost" id="discard" style="width:100%;margin-top:4px;border:0">Discard session</button>`}
@@ -1390,6 +1414,31 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bkl],[data
 const WG=10;
 
 
+/* ================= Muscle map: real 3D anatomy, muscles light up as you train ================= */
+const MGI={Chest:1,Shoulders:2,Arms:3,Back:4,Core:5,Legs:6},MTGT=12;
+function grpSets(days){const since=new Date(Date.now()-days*864e5).toLocaleDateString('en-CA'),G={Chest:0,Back:0,Shoulders:0,Arms:0,Core:0,Legs:0};
+ Object.keys(S.hx||{}).forEach(k=>{if(!EX[k])return;(S.hx[k]||[]).forEach(h=>{if(h.d>=since)G[grpOf(k)]+=h.r.length})});
+ const logged=new Set();Object.values(S.hx||{}).forEach(H=>(H||[]).forEach(h=>logged.add(h.d)));
+ S.sessions.filter(x=>x.d>=since&&!logged.has(x.d)&&WO[x.w]).forEach(x=>exList(x.w).forEach(k=>{if(EX[k])G[grpOf(k)]+=(S.lv&&S.lv[k]>=3)?4:3}));
+ S.sessions.filter(x=>x.d>=since&&(x.o||x.tr)&&x.eff!=='easy').forEach(x=>Object.keys(G).forEach(g=>G[g]+=x.eff==='hard'||x.tr?3:2));
+ return G}
+let flashG='',flashT=0;
+function fig(view,act,lab){const k=view==='front'?'f':'b';
+ return`<div class="fig" role="img" aria-label="${lab||'Muscle map'}"><img src="m/${k}0.webp" alt="" loading="lazy">${[1,2,3,4,5,6].map(i=>{const g=Object.keys(MGI).find(x=>MGI[x]===i),v=act[g]||0,fl=flashG===g&&Date.now()-flashT<1600;return v>0.04||fl?`<img class="lit${fl?' flash':''}" src="m/${k}${i}.webp" alt="" style="opacity:${fl?1:Math.pow(Math.min(1,v),1.35).toFixed(2)}">`:''}).join('')}</div>`}
+const CALL={Chest:['front',50,21],Shoulders:['front',28,19],Arms:['front',23,33],Core:['front',50,33],Legs:['front',38,60],Back:['back',50,28]};
+function mapCard(full){const G=grpSets(7),tot=Object.values(G).reduce((a,b)=>a+b,0),act={};Object.keys(G).forEach(g=>act[g]=G[g]/MTGT);
+ const legsLately=grpSets(28).Legs>0,cand=Object.keys(G).filter(g=>g!=='Legs'||legsLately),next=cand.sort((a,b)=>G[a]-G[b])[0];
+ const c=CALL[next];
+ const callout=(view)=>c&&c[0]===view?`<div class="mcall" style="left:${c[1]}%;top:${c[2]}%"><i></i><span><b>${next}</b>${G[next]} of ${MTGT} sets</span></div>`:'';
+ return`<section class="card mmap"><div class="small up">Muscle map · last 7 days</div><h2 class="mh">${tot} set${tot===1?'':'s'}. ${next} next.</h2>
+ <div class="figs"><div class="fw">${fig('front',act,'Front: '+Object.keys(G).map(g=>g+' '+G[g]+' sets').join(', '))}${callout('front')}</div><div class="fw">${fig('back',act,'Back view')}${callout('back')}</div></div>
+ <div class="mleg">${Object.keys(G).map(g=>`<span class="${G[g]>=MTGT?'full':G[g]?'part':''}"><i style="--p:${Math.min(1,G[g]/MTGT)}"></i>${g}<b>${G[g]}</b></span>`).join('')}</div>
+ ${full?'':`<p class="small mut" style="margin:10px 0 0">Every set you finish lights up the muscles it trains. ${MTGT}+ sets a week per muscle is the growth zone.</p>`}<p class="mcred">3D anatomy: BodyParts3D © DBCLS, CC BY 4.0</p></section>`}
+function liveFig(){const A=S.active;if(!A||!WO[A.w])return'';const tot={},dn={};Object.keys(A.sets).forEach(k=>{if(!EX[k])return;const g=grpOf(k);tot[g]=(tot[g]||0)+A.sets[k].length;dn[g]=(dn[g]||0)+A.sets[k].filter(z=>z.d).length});
+ const act={};Object.keys(tot).forEach(g=>act[g]=dn[g]?Math.max(0.25,dn[g]/tot[g]):0);
+ const back=(tot.Back||0)>(tot.Chest||0)+(tot.Core||0),view=back?'back':'front';
+ return`<section class="card livefig"><div class="fw">${fig(view,act,'Muscles worked this session')}</div><div class="sp"><div class="small up">Lighting up</div>${Object.keys(tot).map(g=>`<div class="lrow"><span>${g}</span><b>${dn[g]||0}/${tot[g]}</b></div>`).join('')}<p class="small mut" style="margin:8px 0 0">Finish a set and its muscle glows.</p></div></section>`}
+
 /* ================= Daily check-in: readiness, sleep, energy, water glass, protein shaker, supplements ================= */
 function ckX(){if(!S.sl||typeof S.sl!=='object')S.sl={};if(!S.en||typeof S.en!=='object')S.en={};if(!S.sup||!Array.isArray(S.sup.list))S.sup={list:['Creatine','Multivitamin','Fish oil'],d:{}};if(!S.sup.d)S.sup.d={};if(!S.rd||typeof S.rd!=='object')S.rd={}}
 const prune=(o,n=90)=>{const ks=Object.keys(o).sort();while(ks.length>n)delete o[ks.shift()]};
@@ -1576,7 +1625,7 @@ if(D.act==='gymoff'){S.gymOn='';tmode=null;save();render();return}
 if(D.act==='glegs'){S.glegs=!S.glegs;save();render();return}
 if(D.start){if(!S.active)start(D.start);else{location.hash='#train';render()}return}
 if(D.adj){const[k,i,d]=D.adj.split('|');const s=S.active.sets[k][i];s.r=Math.max(0,s.r+(+d)*(EX[k].t?5:1));save();render();return}
-if(D.ck){const[k,i]=D.ck.split('|');const s=S.active.sets[k][i];s.d=!s.d;if(s.d)S.active.lt=Date.now();save();render();if(s.d){const e=EX[k];const A=S.active,nk=Object.keys(A.sets).find(x=>A.sets[x].some(z=>!z.d));rest(e.g?(e.cmp?150:90):e.w?75:45,!nk?'All sets done · tap Finish':nk===k?'Next: set '+(A.sets[k].findIndex(z=>!z.d)+1)+' of '+nm(k):'Next up: '+nm(nk));if(nk&&nk!==k)setTimeout(()=>{const el=document.getElementById('ex-'+nk);if(el)el.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})},380);const b=document.querySelector('[data-ck="'+D.ck+'"]');if(b)b.classList.add('pop');try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}return}
+if(D.ck){const[k,i]=D.ck.split('|');const s=S.active.sets[k][i];s.d=!s.d;if(s.d){S.active.lt=Date.now();if(EX[k]){flashG=grpOf(k);flashT=Date.now();setTimeout(()=>{if(Date.now()-flashT>=1500)render()},1650)}}save();render();if(s.d){const e=EX[k];const A=S.active,nk=Object.keys(A.sets).find(x=>A.sets[x].some(z=>!z.d));rest(e.g?(e.cmp?150:90):e.w?75:45,!nk?'All sets done · tap Finish':nk===k?'Next: set '+(A.sets[k].findIndex(z=>!z.d)+1)+' of '+nm(k):'Next up: '+nm(nk));if(nk&&nk!==k)setTimeout(()=>{const el=document.getElementById('ex-'+nk);if(el)el.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})},380);const b=document.querySelector('[data-ck="'+D.ck+'"]');if(b)b.classList.add('pop');try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}return}
 if(D.day){const[k,i]=D.day.split('|');const a=S.plan[k],n=+i;S.plan[k]=a.includes(n)?a.filter(x=>x!==n):a.concat(n).sort();save();render();return}
 if(D.g){const[id,d]=D.g.split('|');const g=S.goals.find(g=>g.id===id);if(g){g.c=Math.max(0,g.c+(+d));save();render()}return}
 if(D.gdel){S.goals=S.goals.filter(g=>g.id!==D.gdel);save();render();return}
@@ -1616,7 +1665,7 @@ if(snap.exists){const d=snap.data();if(d&&((d.t||0)>(S.t||0)||(+d.xp||0)>(+S.xp|
 ready=true;if(applyDecay())save();if(S.t)flush();else{sync='Synced to your account';setSv('Saved')}render()}catch(e){ready=true;render()}})();
 }
 </script>
-<script>/* app build 20261228231919: offline support and automatic updates */
+<script>/* app build 20261228234600: offline support and automatic updates */
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{});
  let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;if(!(window.S&&S.active))location.reload()})}
 </script>
