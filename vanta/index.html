@@ -1046,7 +1046,7 @@ const AN2=[
  d:['M74,80 q8,1 15,-2','M82,58 q4,4 2,10','M30,56 q8,-6 18,-6','M60,60 q6,6 6,14'],e:[[76,49,2.4,1.8]],nose:[86,65,2.6,2.2]}];
 
 const ANIM=['Bull','Wolf','Falcon','Lion','Bear','Rhino','Panther','Gorilla'];
-function badge(t,d,size){const f=`b/t${t}d${t===7?0:Math.max(0,Math.min(2,d|0))}.png?v=8`,big=size>=90;return`<span class="rb${big?' big':''}" style="width:${size}px;height:${size}px"><img src="${f}" alt="" width="${size}" height="${size}" decoding="async" draggable="false">${big?`<i class="rsh" style="-webkit-mask-image:url(${f});mask-image:url(${f})"></i>`:''}</span>`}
+function badge(t,d,size){const f=`b/t${t}d${t===7?0:Math.max(0,Math.min(2,d|0))}.png?v=9`,big=size>=90;return`<span class="rb${big?' big':''}" style="width:${size}px;height:${size}px"><img src="${f}" alt="" width="${size}" height="${size}" decoding="async" draggable="false">${big?`<i class="rsh" style="-webkit-mask-image:url(${f});mask-image:url(${f})"></i>`:''}</span>`}
 const nextRank=r=>r.next?rankOf(S.xp+r.need):null;
 function xpPace(){const d=S.xpd||{},ks=Object.keys(d).sort();if(!ks.length)return 0;const cut=new Date(Date.now()-28*864e5).toLocaleDateString('en-CA');const past=ks.filter(k=>k<=cut).pop()||ks[0];const days=(new Date(today())-new Date(past))/864e5;return days<3?0:Math.max(0,(S.xp-d[past])/days)}
 function etaTxt(need){const p=xpPace();if(!p)return'Keep training a few days to see your pace';const dd=need/p;return dd<1.5?'At your pace: about a day':dd<14?'At your pace: about '+Math.round(dd)+' days':dd<60?'At your pace: about '+Math.round(dd/7)+' weeks':'At your pace: about '+Math.round(dd/30)+' months'}
@@ -1474,7 +1474,7 @@ const LORE=[
  {a:'The Rhino',w:'Unbreakable',c:'Nothing knocks you off course.',m:'Diamond means you\'ve trained through bad weeks, busy weeks and breaks, and always came back.',r:'Around 8 months. Your base is solid, and the V-taper is clearly starting to show.',mo:8},
  {a:'The Panther',w:'Lean and lethal',c:'Quiet. Fast. Dangerous.',m:'Obsidian is a year of work you can see. Few people who start ever hold a medal this dark.',r:'Around a year of consistent training. Defined shoulders, a tight waist, and a different person in the mirror.',mo:12},
  {a:'The Gorilla',w:'The apex',c:'Become the strongest in the room.',m:'Titan is the top of the ladder. After this it\'s Titan 2, 3 and beyond, as long as you keep going.',r:'About a year and a half of showing up. This is what consistency builds.',mo:18}];
-function mfile(t,d){return`b/t${t}d${t===7?0:Math.max(0,Math.min(2,d|0))}.png?v=8`}
+function mfile(t,d){return`b/t${t}d${t===7?0:Math.max(0,Math.min(2,d|0))}.png?v=9`}
 function forgedFill(){if(!S.forged||typeof S.forged!=='object')S.forged={};const r=rankOf(S.xp);
  const ss=S.sessions.slice().sort((a,b)=>a.d<b.d?-1:1),tot=ss.reduce((a,s)=>a+(s.xp||0),0),k=tot>0?S.xp/tot:1;let c=0;
  for(let t=0;t<=r.t;t++){if(S.forged[t])continue;const need=TIERS[t].m;let d=ss.length?ss[0].d:today(),n=0;c=0;
@@ -1770,7 +1770,7 @@ if(snap.exists){const d=snap.data();if(d&&((d.t||0)>(S.t||0)||(+d.xp||0)>(+S.xp|
 ready=true;if(applyDecay())save();if(S.t)flush();else{sync='Synced to your account';setSv('Saved')}render()}catch(e){ready=true;render()}})();
 }
 </script>
-<script>/* app build 20261230003901: offline support and automatic updates */
+<script>/* app build 20261230004437: offline support and automatic updates */
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{});
  let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;if(!(window.S&&S.active))location.reload()})}
 </script>
