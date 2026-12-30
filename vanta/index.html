@@ -689,6 +689,56 @@ h1,h2{letter-spacing:-.02em}
 .livefig{display:flex;gap:12px;align-items:center}.livefig .fw{width:140px;flex:none;margin:-6px 0}
 .lrow{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;border-bottom:1px solid rgba(255,190,212,.08)}.lrow span{color:var(--mut)}.lrow b{color:#fff}
 @media (prefers-reduced-motion:reduce){.mcall i,.fig img.flash{animation:none}}
+/* ===== Medals v2 ===== */
+.rb.big::before{content:'';position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--tier,#ff6d9a) 45%,transparent),transparent 72%);z-index:-1;animation:aurap 4s ease-in-out infinite alternate}
+@keyframes aurap{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.04)}}
+.rb.big img{animation:mfloat 6s ease-in-out infinite}
+@keyframes mfloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+.mgrid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mslot{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 9px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid rgba(255,190,212,.08);min-height:0;color:#fff}
+.mslot .mimg{position:relative;width:100%;aspect-ratio:1;display:block}.mslot .mimg img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.7))}
+.mslot b{font-size:12.5px;color:var(--tc)}.mslot>span:last-child{font-size:10.5px;color:var(--mut);font-weight:700;white-space:nowrap}
+.mslot.cur{background:radial-gradient(80% 70% at 50% 35%,color-mix(in srgb,var(--tc) 22%,transparent),rgba(255,255,255,.03));border-color:color-mix(in srgb,var(--tc) 55%,transparent);box-shadow:0 0 24px -6px color-mix(in srgb,var(--tc) 60%,transparent)}
+.mslot.lock .mimg img{filter:brightness(0) drop-shadow(0 0 1px rgba(255,190,212,.55));opacity:.55}.mslot.lock b{color:var(--mut)}
+.minspect{text-align:left}
+.mstage{position:relative;height:300px;margin:-10px -10px 6px;display:grid;place-items:center;perspective:700px;touch-action:none}
+.maura{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--tc) 55%,transparent),transparent 70%);animation:aurap 3.5s ease-in-out infinite alternate}
+.maura.t3,.maura.t4,.maura.t5,.maura.t6,.maura.t7{background:radial-gradient(closest-side,color-mix(in srgb,var(--tc) 55%,transparent),transparent 70%),repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--tc) 22%,transparent) 0 6deg,transparent 6deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mtilt{position:relative;width:240px;height:240px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;animation:idle 7s ease-in-out infinite}
+.mtilt.drag{animation:none;transition:transform .08s linear}
+@keyframes idle{0%,100%{transform:rotateX(4deg) rotateY(-10deg)}50%{transform:rotateX(-3deg) rotateY(10deg)}}
+.mtilt img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 28px rgba(0,0,0,.8))}
+.mtilt img.locked{filter:brightness(0) drop-shadow(0 0 2px rgba(255,190,212,.7));opacity:.6}
+.mglare{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;background:radial-gradient(circle at var(--gx,30%) var(--gy,25%),rgba(255,255,255,.55),transparent 38%);mix-blend-mode:overlay}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px 2px var(--tc);animation:tw 2.4s ease-in-out infinite;opacity:0}
+.spark.s1{left:22%;top:24%}.spark.s2{left:74%;top:30%;animation-delay:.6s}.spark.s3{left:30%;top:72%;animation-delay:1.2s}.spark.s4{left:70%;top:68%;animation-delay:1.8s}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2)}}
+.mcreed{font:300 22px/1.25 Manrope,system-ui,sans-serif;letter-spacing:-.02em;color:#fff;text-align:center;margin:6px 8px 10px}
+.mmean{font-size:14.5px;line-height:1.5;color:#e9dbe1;margin:0 0 12px}
+.mreal{background:rgba(255,255,255,.05);border:1px solid rgba(255,190,212,.1);border-radius:16px;padding:10px 12px;margin-bottom:12px;display:flex;flex-direction:column;gap:3px}.mreal b{font-size:12px;color:var(--tc);text-transform:uppercase;letter-spacing:.1em}.mreal span{font-size:14px;line-height:1.45;color:#f1e6ea}
+.mrec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}.mrec>div{background:rgba(255,255,255,.04);border-radius:14px;padding:9px 6px;text-align:center}.mrec b{display:block;font-size:15px;color:#fff}.mrec span{font-size:10.5px;color:var(--mut);font-weight:700}
+#forge{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:radial-gradient(70% 55% at 50% 40%,rgba(60,8,24,.92),rgba(3,1,2,.97));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#forge.show{display:grid;animation:fgfade .4s ease-out}
+@keyframes fgfade{from{opacity:0}}
+.fg-in{position:relative;width:min(92vw,420px);text-align:center;padding:20px}
+.fg-med{position:relative;width:250px;height:250px;margin:0 auto;display:grid;place-items:center}
+.fg-med img{position:relative;width:100%;height:100%;object-fit:contain;animation:forgein 1.6s cubic-bezier(.2,.9,.2,1) both;filter:drop-shadow(0 30px 34px rgba(0,0,0,.8))}
+@keyframes forgein{0%{transform:scale(.3) rotate(-25deg);filter:brightness(6) blur(14px) saturate(0)}40%{transform:scale(1.12) rotate(4deg);filter:brightness(2.4) blur(2px)}70%{transform:scale(.97);filter:brightness(1.2)}100%{transform:scale(1);filter:drop-shadow(0 30px 34px rgba(0,0,0,.8))}}
+.fg-med .maura{width:330px;height:330px;animation-delay:.6s}
+.fg-ring{position:absolute;left:50%;top:145px;width:40px;height:40px;margin:-20px;border-radius:50%;border:3px solid var(--tc);box-shadow:0 0 30px var(--tc);opacity:0;animation:ring 1.4s ease-out .45s}
+.fg-ring.r2{animation-delay:.7s;border-width:2px}
+@keyframes ring{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(14)}}
+.embers i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffb3c9;box-shadow:0 0 8px 2px #ff4f86;animation:ember linear infinite}
+.embers{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+@keyframes ember{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:1}100%{transform:translateY(-105vh) translateX(30px);opacity:0}}
+.fg-k{margin-top:10px;text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:800;color:#ffc4d6;animation:rise .6s ease-out 1s both}
+.fg-t{font:300 clamp(40px,12vw,56px)/1 Manrope,system-ui,sans-serif;letter-spacing:-.045em;color:#fff;margin:6px 0 8px;text-shadow:0 0 30px var(--tc);animation:rise .6s ease-out 1.15s both}
+.fg-c{font-size:16px;color:var(--tc);font-weight:700;margin:0 0 6px;animation:rise .6s ease-out 1.3s both}
+.fg-m{font-size:14px;line-height:1.5;color:#e9dbe1;margin:0 0 18px;animation:rise .6s ease-out 1.45s both}
+#fgclaim{animation:rise .6s ease-out 1.6s both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){.mtilt,.maura,.rb.big img,.rb.big::before,.spark,.embers i,.fg-med img,.fg-ring{animation:none!important}}
 @media (display-mode:standalone){.top{padding-top:env(safe-area-inset-top)}}
 </style>
 </head>
@@ -842,9 +892,9 @@ ${S.goals.map(g=>{const p=Math.min(100,Math.round(g.c/Math.max(1,g.g)*100));retu
 <section class="panel"><h3 style="margin-bottom:10px">New goal</h3><form class="g" id="gform"><input name="n" placeholder="e.g. 20 pike push-ups" required maxlength="60" aria-label="Goal"><input name="g" type="number" inputmode="numeric" placeholder="Target" required min="1" aria-label="Target"><input name="u" placeholder="Unit" maxlength="12" aria-label="Unit"><button class="pri">Add goal</button></form></section>`}
 
 function rankView(){const r=rankOf(S.xp);
-return`<section class="rankhero"><div class="badge">${badge(r.t,r.d,200)}</div><div class="tname" style="--tc:${TG[r.t]}">${TIERS[r.t].n}${r.t===TIERS.length-1?'':' '+['III','II','I'][r.d]}</div><div class="tani">${ANIM[r.t]} rank</div><div class="bar" style="height:10px;max-width:420px;margin:18px auto 8px"><i style="width:${Math.max(3,Math.round(r.p*100))}%"></i></div><p class="mut small" style="margin:0">${S.xp.toLocaleString()} XP${r.next?' · '+r.need.toLocaleString()+' to '+r.next:' · you made it to the top'}</p>${(()=>{const nx=nextRank(r);return nx?`<div class="nextup">${badge(nx.t,nx.d,48)}<div class="sp"><div class="small mut">Next rank</div><b>${r.next}</b><div class="small mut">${etaTxt(r.need)}</div></div></div>`:''})()}</section>
+return`<section class="rankhero"><button class="badge" data-med="${r.t}" aria-label="Open your medal" style="background:none;border:0;padding:0;min-height:0">${badge(r.t,r.d,200)}</button><div class="tname" style="--tc:${TG[r.t]}">${TIERS[r.t].n}${r.t===TIERS.length-1?'':' '+['III','II','I'][r.d]}</div><div class="tani">${ANIM[r.t]} rank</div><div class="bar" style="height:10px;max-width:420px;margin:18px auto 8px"><i style="width:${Math.max(3,Math.round(r.p*100))}%"></i></div><p class="mut small" style="margin:0">${S.xp.toLocaleString()} XP${r.next?' · '+r.need.toLocaleString()+' to '+r.next:' · you made it to the top'}</p>${(()=>{const nx=nextRank(r);return nx?`<div class="nextup">${badge(nx.t,nx.d,48)}<div class="sp"><div class="small mut">Next rank</div><b>${r.next}</b><div class="small mut">${etaTxt(r.need)}</div></div></div>`:''})()}</section>
 <div class="stats"><div><b>${S.sessions.length}</b><span>Workouts</span></div><div><b>${weekStreak()}</b><span>Week streak</span></div><div><b>${(totalVol()/1000).toFixed(1)}k</b><span>lb moved</span></div></div>${heat()}${records()}
-<section class="panel"><h2 style="margin-bottom:6px">The ladder</h2><ul class="ladder">${TIERS.slice().reverse().map((T,j)=>{const i=TIERS.length-1-j;return`<li class="${i>r.t?'lock':''} ${i===r.t?'cur':''}">${badge(i,i===TIERS.length-1?2:i<r.t?2:i===r.t?r.d:0,44)}<div class="sp"><b style="color:${TG[i]}">${T.n}</b><div class="small mut">${ANIM[i]}${i===TIERS.length-1?' · final rank':' · III → II → I'}</div></div><span class="num" style="font:700 18px var(--disp)">${T.m.toLocaleString()} XP</span></li>`}).join('')}</ul></section>
+${caseView()}
 <section class="panel"><h3>How XP works</h3><ul class="small mut" style="margin:8px 0 0;padding-left:18px"><li>10 XP per completed set, plus 1 per rep (weighted reps count 1.5×)</li><li>+50 for doing a planned workout on its day (gym days count)</li><li>Daily quests: +20 protein, +10 weigh-in, +15 for 3 meals, +25 for clearing all of them</li><li>+25 for each personal record</li><li>+40 every time an exercise levels up</li><li>Rest is free for 14 days. After that you slowly lose XP, like real detraining, but never more than one division per break. Your first workouts back earn double XP until you win it back.</li></ul><p class="small mut">The ladder follows a real timeline: about a month of steady training to Silver, around 5 months to Platinum, and about a year and a half of consistency to reach Titan.</p></section>
 <section class="panel"><h3 style="margin-bottom:6px">History</h3>${S.sessions.slice().reverse().slice(0,15).map((s,j)=>{const ix=S.sessions.length-1-j;return`<div class="hist"><span>${s.n||(WO[s.w]?WO[s.w].n:'Workout')}<br><span class="small mut">${s.d} · ${s.o?s.m+' min · '+({easy:'Easy',normal:'Normal',hard:'Hard'}[s.eff]||''):s.tr?'With a trainer':s.sets?s.sets+' sets · '+s.reps+' reps':'Restored · details not saved'}${s.note?'<br><i class="hnote">“'+esc(s.note)+'”</i>':''}</span></span><span class="row" style="gap:6px;flex-wrap:nowrap">${s.sets||s.xp?`<b>+${s.xp} XP</b>`:'<b class="mut" style="font-size:13px">Done</b>'}<button class="${wkArm===ix?'pri':'ghost'}" data-wkdel="${ix}" aria-label="Delete this workout" style="min-height:32px;padding:0 10px">${wkArm===ix?'Delete?':'✕'}</button></span></div>`}).join('')||'<p class="mut small">Finished workouts show up here.</p>'}</section>
 <section class="panel"><div class="row"><span class="sp">Weight you're using</span><input id="wt" class="inp" type="number" inputmode="numeric" value="${S.wt}" min="1" style="width:84px;text-align:center"> <span>lb</span></div>
@@ -996,7 +1046,7 @@ const AN2=[
  d:['M74,80 q8,1 15,-2','M82,58 q4,4 2,10','M30,56 q8,-6 18,-6','M60,60 q6,6 6,14'],e:[[76,49,2.4,1.8]],nose:[86,65,2.6,2.2]}];
 
 const ANIM=['Bull','Wolf','Falcon','Lion','Bear','Rhino','Panther','Gorilla'];
-function badge(t,d,size){const f=`b/t${t}d${t===7?0:Math.max(0,Math.min(2,d|0))}.png?v=7`,big=size>=90;return`<span class="rb${big?' big':''}" style="width:${size}px;height:${size}px"><img src="${f}" alt="" width="${size}" height="${size}" decoding="async" draggable="false">${big?`<i class="rsh" style="-webkit-mask-image:url(${f});mask-image:url(${f})"></i>`:''}</span>`}
+function badge(t,d,size){const f=`b/t${t}d${t===7?0:Math.max(0,Math.min(2,d|0))}.png?v=8`,big=size>=90;return`<span class="rb${big?' big':''}" style="width:${size}px;height:${size}px"><img src="${f}" alt="" width="${size}" height="${size}" decoding="async" draggable="false">${big?`<i class="rsh" style="-webkit-mask-image:url(${f});mask-image:url(${f})"></i>`:''}</span>`}
 const nextRank=r=>r.next?rankOf(S.xp+r.need):null;
 function xpPace(){const d=S.xpd||{},ks=Object.keys(d).sort();if(!ks.length)return 0;const cut=new Date(Date.now()-28*864e5).toLocaleDateString('en-CA');const past=ks.filter(k=>k<=cut).pop()||ks[0];const days=(new Date(today())-new Date(past))/864e5;return days<3?0:Math.max(0,(S.xp-d[past])/days)}
 function etaTxt(need){const p=xpPace();if(!p)return'Keep training a few days to see your pace';const dd=need/p;return dd<1.5?'At your pace: about a day':dd<14?'At your pace: about '+Math.round(dd)+' days':dd<60?'At your pace: about '+Math.round(dd/7)+' weeks':'At your pace: about '+Math.round(dd/30)+' months'}
@@ -1229,7 +1279,7 @@ function lxSubmit(ev){if(ev.target.id!=='lxform')return false;ev.preventDefault(
  let xp=lxXP(m),cb=0;if(S.decay&&S.decay.lost>0){cb=Math.min(xp,S.decay.lost);S.decay.lost-=cb;xp+=cb}
  const before=rankOf(S.xp);S.xp+=xp;const lab=(OTY.find(o=>o[0]===ty)||OTY[4])[1];
  S.sessions.push({d:today(),w:'other',n:ty==='trainer'?'Trainer session':lab,o:1,tr:ty==='trainer'?1:0,eff:lxEff,xp,sets:0,reps:0,vol:0,m,h:new Date().getHours()});
- save();document.getElementById('modal').classList.remove('show');render();const after=rankOf(S.xp);toast(after.label!==before.label?'Promoted to '+after.label+'!':'+'+xp+' XP added');if(after.label!==before.label)confetti(90);return true}
+ save();document.getElementById('modal').classList.remove('show');render();const after=rankOf(S.xp);if(after.label!==before.label)ceremony(before,after);else toast('+'+xp+' XP added');return true}
 /* ---- How it felt + notes ---- */
 function feelBlock(){return`<div class="feel"><div class="small mut" style="margin-bottom:6px">How did it feel?</div><div class="seg seg3" role="group">${[['easy','Easy'],['good','Good'],['hard','Brutal']].map(f=>`<button type="button" data-feel="${f[0]}" aria-pressed="false">${f[1]}</button>`).join('')}</div>
 <textarea class="inp" id="snote" rows="2" maxlength="200" placeholder="Notes: felt strong, shoulder tight…" style="width:100%;margin-top:10px;resize:none"></textarea></div>`}
@@ -1414,6 +1464,60 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bkl],[data
 const WG=10;
 
 
+/* ================= Medals that mean something ================= */
+const LORE=[
+ {a:'The Bull',w:'The start',c:'Show up.',m:'The bull doesn\'t wait to feel ready. It charges. This medal means you decided, and you came back.',r:'Your first workouts. Early strength comes mostly from your nervous system learning the moves, so numbers climb fast from here.',mo:0},
+ {a:'The Wolf',w:'The habit',c:'Hunt with the pack, even alone.',m:'Wolves win by never stopping. Bronze means training is turning into a habit instead of a decision.',r:'About 10 days of steady training. Soreness fades and your reps start climbing every session.',mo:0.35},
+ {a:'The Falcon',w:'Precision',c:'Clean reps. Every rep.',m:'The falcon is the fastest hunter alive because every move is exact. Silver means your form and focus are locked in.',r:'About a month in. Most people who start a program quit before this point. You didn\'t.',mo:1},
+ {a:'The Lion',w:'Pride you can see',c:'Walk in like you belong.',m:'Gold is the first medal people notice on you, not just in the app.',r:'Around 2 to 3 months. Shoulders and arms start to look different, and your shirts fit tighter across the top.',mo:2.3},
+ {a:'The Bear',w:'Raw power',c:'Strength is earned in silence.',m:'Platinum is when your strength stops being new and starts being yours.',r:'Around 5 months. Your lifts have roughly doubled from day one, and training is automatic.',mo:4.6},
+ {a:'The Rhino',w:'Unbreakable',c:'Nothing knocks you off course.',m:'Diamond means you\'ve trained through bad weeks, busy weeks and breaks, and always came back.',r:'Around 8 months. Your base is solid, and the V-taper is clearly starting to show.',mo:8},
+ {a:'The Panther',w:'Lean and lethal',c:'Quiet. Fast. Dangerous.',m:'Obsidian is a year of work you can see. Few people who start ever hold a medal this dark.',r:'Around a year of consistent training. Defined shoulders, a tight waist, and a different person in the mirror.',mo:12},
+ {a:'The Gorilla',w:'The apex',c:'Become the strongest in the room.',m:'Titan is the top of the ladder. After this it\'s Titan 2, 3 and beyond, as long as you keep going.',r:'About a year and a half of showing up. This is what consistency builds.',mo:18}];
+function mfile(t,d){return`b/t${t}d${t===7?0:Math.max(0,Math.min(2,d|0))}.png?v=8`}
+function forgedFill(){if(!S.forged||typeof S.forged!=='object')S.forged={};const r=rankOf(S.xp);
+ const ss=S.sessions.slice().sort((a,b)=>a.d<b.d?-1:1),tot=ss.reduce((a,s)=>a+(s.xp||0),0),k=tot>0?S.xp/tot:1;let c=0;
+ for(let t=0;t<=r.t;t++){if(S.forged[t])continue;const need=TIERS[t].m;let d=ss.length?ss[0].d:today(),n=0;c=0;
+  for(let i=0;i<ss.length;i++){c+=(ss[i].xp||0)*k;if(c>=need||t===0){d=ss[i].d;n=i+1;break}d=ss[i].d;n=i+1}
+  S.forged[t]={d,n,est:1}}}
+function weeksTo(need){const p=xpPace();return p?Math.max(1,Math.round(need/p/7)):null}
+function caseView(){forgedFill();const r=rankOf(S.xp);
+ return`<section class="panel mcase"><div class="row"><h2 class="sp" style="margin:0">Medal case</h2><span class="small mut">${r.t+1} of 8 forged</span></div><p class="small mut" style="margin:4px 0 12px">Tap a medal to see what it means.</p>
+ <div class="mgrid8">${TIERS.map((T,i)=>{const got=i<=r.t,f=S.forged[i],cur=i===r.t;return`<button class="mslot ${got?'got':'lock'} ${cur?'cur':''}" data-med="${i}" style="--tc:${TG[i]}" aria-label="${T.n}, ${LORE[i].a}${got?', earned':', locked'}">
+  <span class="mimg"><img src="${mfile(i,got?(cur?r.d:2):2)}" alt="" loading="lazy">${got?`<i class="rsh" style="-webkit-mask-image:url(${mfile(i,got?(cur?r.d:2):2)});mask-image:url(${mfile(i,got?(cur?r.d:2):2)})"></i>`:''}</span>
+  <b>${T.n}</b><span>${got?(cur?'Now':'Forged '+(f?new Date(f.d+'T12:00').toLocaleDateString([], {month:'short',day:'numeric'}):'')):T.m.toLocaleString()+' XP'}</span></button>`}).join('')}</div></section>`}
+let tilt={x:0,y:0};
+function openMedal(i){forgedFill();const r=rankOf(S.xp),got=i<=r.t,cur=i===r.t,L=LORE[i],f=S.forged[i],need=TIERS[i].m-S.xp,wk=need>0?weeksTo(need):null,file=mfile(i,got?(cur?r.d:2):2);
+ document.getElementById('modalC').innerHTML=`<div class="minspect" style="--tc:${TG[i]}">
+ <div class="mstage" id="mstage"><div class="maura t${i}"></div><div class="mtilt" id="mtilt"><img src="${file}" alt="${TIERS[i].n} medal, ${L.a}" class="${got?'':'locked'}"><i class="mglare" style="-webkit-mask-image:url(${file});mask-image:url(${file})"></i></div>${i>=3&&got?'<div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div><div class="spark s4"></div>':''}</div>
+ <div class="small up" style="text-align:center">${L.a} · ${L.w}</div><h2 style="text-align:center;margin:4px 0 2px;color:var(--tc)">${TIERS[i].n}</h2>
+ <p class="mcreed">“${L.c}”</p>
+ <p class="mmean">${L.m}</p>
+ <div class="mreal"><b>In real life</b><span>${L.r}</span></div>
+ ${got?`<div class="mrec"><div><b>${f?new Date(f.d+'T12:00').toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}):'–'}</b><span>${f&&f.est?'about when you earned it':'forged'}</span></div><div><b>${f?f.n:'–'}</b><span>workouts it took</span></div><div><b>${cur?['III','II','I'][r.d]||'':'All 3'}</b><span>${cur?'division now':'divisions'}</span></div></div>`
+ :`<div class="mrec lockd"><div><b>${need.toLocaleString()}</b><span>XP to go</span></div><div><b>${wk?'~'+wk+' wk':'–'}</b><span>at your pace</span></div><div><b>${L.mo<1?'days':L.mo<2?'~1 mo':'~'+Math.round(L.mo)+' mo'}</b><span>typical start-to-here</span></div></div>`}
+ <button class="pri big" id="mclose">Close</button></div>`;
+ document.getElementById('modal').classList.add('show');
+ const st=document.getElementById('mstage'),tl=document.getElementById('mtilt');if(!st||!tl)return;
+ const set=(x,y)=>{tl.style.setProperty('--rx',(-y*22).toFixed(1)+'deg');tl.style.setProperty('--ry',(x*26).toFixed(1)+'deg');tl.style.setProperty('--gx',(50+x*60).toFixed(0)+'%');tl.style.setProperty('--gy',(50+y*60).toFixed(0)+'%')};
+ const mv=e=>{const b=st.getBoundingClientRect(),p=e.touches?e.touches[0]:e;set(Math.max(-1,Math.min(1,(p.clientX-b.left)/b.width*2-1)),Math.max(-1,Math.min(1,(p.clientY-b.top)/b.height*2-1)));tl.classList.add('drag')};
+ st.addEventListener('pointermove',mv);st.addEventListener('touchmove',mv,{passive:true});
+ st.addEventListener('pointerleave',()=>{tl.classList.remove('drag');set(0,0)});st.addEventListener('touchend',()=>{tl.classList.remove('drag');set(0,0)})}
+/* ---- rank-up ceremony ---- */
+function boom(big){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const ac=new A(),t=ac.currentTime,g=ac.createGain();g.connect(ac.destination);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.5,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+1.6);
+ const o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(42,t+0.9);o.connect(g);o.start(t);o.stop(t+1.7);
+ const nb=ac.createBuffer(1,ac.sampleRate*0.6,ac.sampleRate),dd=nb.getChannelData(0);for(let i=0;i<dd.length;i++)dd[i]=(Math.random()*2-1)*Math.pow(1-i/dd.length,3);const ns=ac.createBufferSource();ns.buffer=nb;const bp=ac.createBiquadFilter();bp.type='lowpass';bp.frequency.value=900;const ng=ac.createGain();ng.gain.value=0.35;ns.connect(bp);bp.connect(ng);ng.connect(ac.destination);ns.start(t);
+ [523.25,659.25,783.99,big?1046.5:987.77].forEach((f,i)=>{const s=ac.createOscillator(),sg=ac.createGain();s.type='triangle';s.frequency.value=f;sg.gain.setValueAtTime(0.0001,t+0.35+i*0.09);sg.gain.exponentialRampToValueAtTime(0.12,t+0.38+i*0.09);sg.gain.exponentialRampToValueAtTime(0.0001,t+1.9+i*0.09);s.connect(sg);sg.connect(ac.destination);s.start(t+0.35+i*0.09);s.stop(t+2.2+i*0.09)});
+ setTimeout(()=>ac.close(),3000)}catch(e){}}
+function ceremony(before,after){if(!S.forged||typeof S.forged!=='object')S.forged={};const newTier=after.t>before.t;if(newTier&&!S.forged[after.t]){S.forged[after.t]={d:today(),n:S.sessions.length}}save();
+ const L=LORE[after.t],file=mfile(after.t,after.d);let el=document.getElementById('forge');if(!el){el=document.createElement('div');el.id='forge';document.body.appendChild(el)}
+ el.innerHTML=`<div class="fg-in" style="--tc:${TG[after.t]}"><div class="embers">${Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i*0.17)%2.4}s;animation-duration:${2.2+(i%5)*0.5}s"></i>`).join('')}</div>
+ <div class="fg-ring"></div><div class="fg-ring r2"></div><div class="fg-med"><div class="maura t${after.t}"></div><img src="${file}" alt="${after.label} medal"></div>
+ <div class="fg-k">${newTier?'New medal forged':'Rank up'}</div><h1 class="fg-t">${after.label}</h1>${newTier?`<p class="fg-c">${L.a} · “${L.c}”</p><p class="fg-m">${L.m}</p>`:`<p class="fg-c">${['Division III','Division II','Division I'][after.d]||''} of ${TIERS[after.t].n}</p>`}
+ <button class="pri big" id="fgclaim">${newTier?'Claim '+L.a.replace('The ',''):'Keep going'}</button></div>`;
+ el.className='show'+(newTier?' big':'');boom(newTier);
+ document.getElementById('fgclaim').onclick=()=>{el.className='';setTimeout(()=>{el.innerHTML=''},400);if(newTier)confetti(120)}}
+
 /* ================= Muscle map: real 3D anatomy, muscles light up as you train ================= */
 const MGI={Chest:1,Shoulders:2,Arms:3,Back:4,Core:5,Legs:6},MTGT=12;
 function grpSets(days){const since=new Date(Date.now()-days*864e5).toLocaleDateString('en-CA'),G={Chest:0,Back:0,Shoulders:0,Arms:0,Core:0,Legs:0};
@@ -1594,7 +1698,7 @@ let cb=0;if(S.decay&&S.decay.lost>0){cb=Math.min(xp,S.decay.lost);S.decay.lost-=
 const before=rankOf(S.xp);S.xp+=xp;
 S.sessions.push({d:today(),w:A.w,xp,sets,reps,vol,m:mins,h:new Date().getHours()});if(S.sessions.length>600)S.sessions.shift();
 S.active=null;save();clearInterval(rT);restEl.classList.remove('show');
-const after=rankOf(S.xp),up=after.label!==before.label;render();
+const after=rankOf(S.xp),up=after.label!==before.label;render();if(up)setTimeout(()=>ceremony(before,after),350);
 document.getElementById('modalC').innerHTML=`<div class="sum-top">${up?`<div class="badge" style="display:inline-block">${badge(after.t,after.d,96)}</div>`:`<span class="sum-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>`}<h2>${up?'Promoted to '+after.label:'Session complete'}</h2><p class="mut small" style="margin:6px 0 0">${esc(WO[w0]?WO[w0].n:'Workout')} · ${new Date().toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'})}</p></div>
 <div class="xp">+${xp} XP</div>
 <div class="sgrid"><div><b>${mins}</b><span>minutes</span></div><div><b>${sets}</b><span>sets</span></div><div><b>${reps}</b><span>reps</span></div><div><b>${vol?(vol>=1000?(vol/1000).toFixed(1)+'k':vol):'0'}</b><span>lb moved</span></div></div>
@@ -1635,6 +1739,7 @@ if(t.id==='barT'){S.bar=!S.bar;save();render();return}
 if(fuelClick(t))return;
 if(t.id==='discard'){if(D.sure){S.active=null;save();render()}else{D.sure=1;t.textContent='Tap again to discard'}return}
 if(t.id==='mclose'){const n=document.getElementById('snote');if(n&&n.value.trim()){const l=lastSess();if(l){l.note=n.value.trim().slice(0,200);save();render()}}document.getElementById('modal').classList.remove('show');return}
+if(D.med!=null&&D.med!==''){openMedal(+D.med);return}
 if(D.dem){openDemo(D.dem);return}
 if(D.recap){S.recap=wkStart();save();render();return}
 if(D.logx){openLogX();return}
@@ -1665,7 +1770,7 @@ if(snap.exists){const d=snap.data();if(d&&((d.t||0)>(S.t||0)||(+d.xp||0)>(+S.xp|
 ready=true;if(applyDecay())save();if(S.t)flush();else{sync='Synced to your account';setSv('Saved')}render()}catch(e){ready=true;render()}})();
 }
 </script>
-<script>/* app build 20261228234600: offline support and automatic updates */
+<script>/* app build 20261230003901: offline support and automatic updates */
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{});
  let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;if(!(window.S&&S.active))location.reload()})}
 </script>
