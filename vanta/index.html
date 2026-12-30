@@ -1104,7 +1104,7 @@ const data={goal:'Lean athletic V-taper physique (wide shoulders and back, small
 const prompt='You are a friendly, direct strength and nutrition coach. Athlete data as JSON:\n'+JSON.stringify(data)+'\nWrite a short weekly check-in grounded in these numbers. If something is not logged, say what to log. No medical claims. Reply with only JSON: {"h":"headline, at most 7 words","p":["exactly 3 bullet points, each under 22 words"],"f":"one focus for next week, under 15 words"}.';
 try{const r=await smp.json(prompt,{cache:false});if(!r||!Array.isArray(r.p))throw{code:'invalid_json'};S.coach={wk,h:String(r.h||'Your week').slice(0,70),p:r.p.slice(0,3).map(x=>String(x).slice(0,180)),f:String(r.f||'').slice(0,140)};save()}catch(e){const c=e&&e.code;if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){smp=null;coachErr='The coach is turned off for this view.'}else coachErr=c==='rate_limited'?'Too many requests right now. Try again later.':'Couldn\'t get a check-in. Try again.'}
 coachBusy=false;render()}
-function syncGoals(){const y=String(new Date().getFullYear());(S.goals||[]).forEach(g=>{if(g.u==='sessions')g.c=S.sessions.filter(x=>String(x.d).startsWith(y)).length})}
+function syncGoals(){const y=String(new Date().getFullYear()),B=S.best||{},MAP=[[/push-?ups?/i,'pu'],[/pull-?ups?/i,'plu'],[/table rows?/i,'trow'],[/goblet squats?/i,'gs'],[/dips?/i,'dip'],[/curls?/i,'cu'],[/lunges?/i,'rl'],[/pike/i,'pk'],[/plank/i,'ppt']];(S.goals||[]).forEach(g=>{if(g.u==='sessions')g.c=S.sessions.filter(x=>String(x.d).startsWith(y)).length;else if(g.u==='reps'){const m=MAP.find(x=>x[0].test(g.n||''));if(m&&B[m[1]]&&B[m[1]].top>(g.c||0)&&!(S.lv&&S.lv[m[1]]&&/push|pull|dip|pike/i.test(g.n)))g.c=B[m[1]].top}})}
 function homeView(){syncGoals();const r=rankNow(),hr=new Date().getHours(),T=targets(),t=sum(dayFood()),left=T.kcal-t.k,C=213.6,pct=Math.min(1,t.k/T.kcal),wkN=S.sessions.filter(s=>s.d>=wkStart()).length,ws=weekStreak();
 const greet=hr<5?'Late night grind':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
 const goals=S.goals.slice(0,2).map(g=>{const p=Math.min(100,Math.round(g.c/Math.max(1,g.g)*100));return`<a class="card" href="#goals" style="padding:14px 16px"><div class="row"><span class="sp">${esc(g.n)}</span><span class="small mut">${g.c} / ${g.g} ${esc(g.u)}</span></div><div class="bar" style="margin-top:10px"><i style="width:${p}%"></i></div></a>`}).join('');
@@ -1832,7 +1832,7 @@ if(snap.exists){const d=snap.data();if(d&&((d.t||0)>(S.t||0)||(+d.xp||0)>(+S.xp|
 ready=true;if(applyDecay())save();if(S.t)flush();else{sync='Synced to your account';setSv('Saved')}render()}catch(e){ready=true;render()}})();
 }
 </script>
-<script>/* app build 20261230010225: offline support and automatic updates */
+<script>/* app build 20261230011008: offline support and automatic updates */
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{});
  let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;if(!(window.S&&S.active))location.reload()})}
 </script>
